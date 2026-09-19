@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "routes": [
+    { "src": "/", "dest": "/index.html" },
+    { "src": "/services", "dest": "/services.html" },
+    { "src": "/commercial", "dest": "/commercial.html" },
+    { "src": "/theater", "dest": "/theater.html" },
+    { "src": "/social", "dest": "/social.html" },
+    { "src": "/apply", "dest": "/apply.html" },
+    { "src": "/admin", "dest": "/admin.html" },
+    { "src": "/(.*)", "dest": "/$1" }
+  ]
+}

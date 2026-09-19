@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artist Database — Stellar Dream Admin</title>
+<link rel="icon" href="/assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family:'Inter',-apple-system,'Segoe UI',sans-serif; background:#F8FAFC; color:#1E293B; font-size:14.5px; line-height:1.5; }
+.mono { font-family:'JetBrains Mono',ui-monospace,monospace; font-size:12px; }
+.hidden { display:none !important; }
+.sp { flex:1; }
+
+/* gate */
+.gate-wrap { position:fixed; inset:0; z-index:999; display:flex; align-items:center; justify-content:center; background:#F8FAFC; }
+.gate-card { background:#fff; border:1px solid #E2E8F0; border-radius:20px; padding:44px 52px; text-align:center; max-width:420px; width:90%; box-shadow:0 25px 80px rgba(15,23,42,.08); }
+.gate-ic { font-size:40px; margin-bottom:14px; }
+.gate-card h3 { font-size:20px; font-weight:800; color:#0F172A; margin-bottom:6px; }
+.gate-card p { color:#64748B; font-size:13.5px; margin-bottom:24px; }
+.gate-card input { width:100%; padding:13px 16px; border:1px solid #E2E8F0; border-radius:11px; font-size:16px; text-align:center; outline:none; font-family:'JetBrains Mono',monospace; transition:border .2s; }
+.gate-card input:focus { border-color:#F97316; box-shadow:0 0 0 3px rgba(249,115,22,.14); }
+.gate-card .err { color:#DC2626; font-size:12.5px; margin-top:10px; min-height:18px; }
+.gate-card button { width:100%; margin-top:10px; padding:13px; background:linear-gradient(135deg,#F97316,#C2410C); color:#fff; border:none; border-radius:11px; font-weight:700; font-size:14.5px; cursor:pointer; transition:opacity .15s; }
+.gate-card button:hover { opacity:.92; }
+.gate-card button:disabled { opacity:.55; cursor:not-allowed; }
+
+/* layout */
+.ad-wrap { max-width:1180px; margin:0 auto; padding:20px 22px 70px; }
+.ad-top { display:flex; align-items:center; gap:14px; padding-bottom:18px; border-bottom:1px solid #E2E8F0; position:sticky; top:0; background:#F8FAFC; z-index:40; }
+.ad-top .logo { width:34px; height:34px; border-radius:9px; }
+.ad-top h1 { font-size:21px; font-weight:800; color:#0F172A; letter-spacing:-.3px; }
+.ad-top .sub { font-size:12.5px; color:#64748B; margin-top:2px; }
+.bck { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:10px; background:#fff; border:1px solid #E2E8F0; color:#334155; text-decoration:none; font-size:18px; font-weight:700; }
+.bck:hover { background:#F1F5F9; }
+#authArea { margin-left:auto; display:flex; align-items:center; gap:8px; }
+
+/* stats */
+.stats { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin:18px 0 8px; }
+.stat { background:#fff; border:1px solid #E2E8F0; border-radius:14px; padding:14px 16px; }
+.stat b { display:block; font-size:24px; font-weight:800; color:#0F172A; letter-spacing:-.5px; }
+.stat span { font-size:12px; color:#64748B; font-weight:600; }
+
+/* bar + table */
+.ad-bar { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin:22px 0 12px; flex-wrap:wrap; }
+.ad-bar h2 { font-size:16px; font-weight:800; color:#0F172A; }
+.ad-bar-r { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.cnt { color:#94A3B8; font-weight:700; font-size:13px; }
+.search { position:relative; }
+.search input { font-family:inherit; font-size:13px; color:#1E293B; background:#fff; border:1px solid #E2E8F0; border-radius:10px; padding:9px 12px 9px 32px; width:230px; outline:none; }
+.search input:focus { border-color:#F97316; box-shadow:0 0 0 3px rgba(249,115,22,.12); }
+.search svg { position:absolute; left:10px; top:50%; transform:translateY(-50%); color:#94A3B8; }
+
+.pills { display:flex; gap:6px; }
+.pill { font-size:12px; font-weight:600; color:#64748B; background:#fff; border:1px solid #E2E8F0; border-radius:999px; padding:7px 14px; cursor:pointer; transition:all .15s; font-family:inherit; }
+.pill:hover { border-color:#FDB197; color:#C2410C; }
+.pill.on { background:linear-gradient(135deg,#F97316,#C2410C); color:#fff; border-color:transparent; }
+
+.ad-table { background:#fff; border:1px solid #E2E8F0; border-radius:16px; overflow:hidden; }
+.tr { display:grid; grid-template-columns:52px minmax(170px,1.4fr) 100px 86px 92px 120px 110px 84px; gap:10px; align-items:center; padding:11px 16px; border-bottom:1px solid #F1F5F9; }
+.tr.head { background:#F8FAFC; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.4px; color:#64748B; padding-top:10px; padding-bottom:10px; }
+.tr.row { cursor:pointer; transition:background .12s; }
+.tr.row:hover { background:#FFF7F0; }
+.tr.row:last-child { border-bottom:none; }
+.thumb { width:44px; height:44px; border-radius:10px; object-fit:cover; background:#F1F5F9; display:flex; align-items:center; justify-content:center; color:#CBD5E1; font-size:17px; font-weight:800; }
+.t-name b { font-size:14px; color:#0F172A; display:block; }
+.t-name .mono { color:#64748B; }
+.t-cell { font-size:13px; color:#334155; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.chips-mini { display:flex; gap:4px; flex-wrap:wrap; }
+.chip-mini { font-size:10px; font-weight:700; color:#C2410C; background:#FFF1E7; border-radius:999px; padding:2px 7px; }
+
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; padding:3px 10px; border-radius:999px; background:#F1F5F9; color:#475569; }
+.badge .dot { width:7px; height:7px; border-radius:50%; background:#94A3B8; }
+.badge.pending { background:#FEF3C7; color:#B45309; }
+.badge.pending .dot { background:#F59E0B; }
+.badge.approved { background:#ECFDF5; color:#047857; }
+.badge.approved .dot { background:#10B981; }
+.badge.on_hold { background:#EFF6FF; color:#2563EB; }
+.badge.on_hold .dot { background:#3B82F6; }
+.badge.rejected { background:#FEF2F2; color:#DC2626; }
+.badge.rejected .dot { background:#EF4444; }
+
+/* buttons */
+.btn-p { font-family:inherit; font-size:13px; font-weight:700; color:#fff; background:linear-gradient(135deg,#F97316,#C2410C); border:none; border-radius:10px; padding:9px 18px; cursor:pointer; box-shadow:0 2px 8px rgba(194,65,12,.25); transition:opacity .15s,transform .05s; }
+.btn-p:hover { opacity:.92; }
+.btn-p:active { transform:translateY(1px); }
+.btn-p.xs { padding:6px 12px; font-size:12px; border-radius:8px; }
+.btn-p:disabled { opacity:.5; cursor:not-allowed; }
+.btn-s { font-family:inherit; font-size:12.5px; font-weight:600; color:#334155; background:#fff; border:1px solid #E2E8F0; border-radius:9px; padding:7px 13px; cursor:pointer; }
+.btn-s:hover { background:#F1F5F9; }
+.btn-s.xs { padding:5px 10px; font-size:12px; }
+.btn-danger { font-family:inherit; font-size:12.5px; font-weight:700; color:#DC2626; background:#FEF2F2; border:1px solid #FECACA; border-radius:9px; padding:6px 13px; cursor:pointer; }
+.btn-danger:hover { background:#FEE2E2; }
+
+/* add form (modal-ish card) */
+.add-card { background:#fff; border:1px solid #E2E8F0; border-radius:16px; padding:20px 22px; margin-bottom:18px; }
+.add-card h3 { font-size:15px; font-weight:800; color:#0F172A; margin-bottom:14px; }
+.add-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+@media (max-width:960px){ .add-grid { grid-template-columns:repeat(2,1fr); } }
+.field label { display:block; font-size:11px; font-weight:700; color:#64748B; margin-bottom:4px; text-transform:uppercase; letter-spacing:.3px; }
+.field input,.field textarea,.field select { width:100%; font-family:inherit; font-size:13px; color:#1E293B; background:#fff; border:1px solid #E2E8F0; border-radius:9px; padding:8px 11px; outline:none; }
+.field input:focus,.field textarea:focus,.field select:focus { border-color:#F97316; box-shadow:0 0 0 3px rgba(249,115,22,.12); }
+.field.full { grid-column:1/-1; }
+.field textarea { resize:vertical; min-height:64px; }
+.add-actions { display:flex; gap:10px; margin-top:16px; align-items:center; }
+
+/* detail */
+.ad-detail { background:#fff; border:1px solid #E2E8F0; border-radius:16px; padding:20px 22px; margin-top:18px; }
+.dt-head { display:flex; align-items:center; gap:14px; margin-bottom:16px; flex-wrap:wrap; }
+.dt-head h2 { font-size:19px; font-weight:800; color:#0F172A; }
+.dt-sub { font-size:12.5px; color:#64748B; }
+.dt-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:16px; }
+@media (max-width:900px){ .dt-grid { grid-template-columns:1fr; } .stats { grid-template-columns:repeat(3,1fr); } }
+.pane { background:#F8FAFC; border:1px solid #E2E8F0; border-radius:13px; padding:14px 16px; }
+.pane h4 { font-size:12px; font-weight:800; color:#64748B; text-transform:uppercase; letter-spacing:.4px; margin-bottom:10px; }
+.kv { display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-bottom:1px dashed #E2E8F0; font-size:13px; }
+.kv:last-child { border-bottom:none; }
+.kv .k { color:#64748B; font-weight:600; }
+.kv .v { color:#0F172A; font-weight:600; text-align:right; }
+.kv .v.long { max-width:65%; word-break:break-word; text-align:right; }
+.chips-full { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:4px; }
+.chip-full { font-size:12px; font-weight:700; color:#C2410C; background:#FFF1E7; border-radius:999px; padding:4px 11px; }
+
+.media-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:10px; }
+.media-item { position:relative; border-radius:10px; overflow:hidden; border:1px solid #E2E8F0; background:#fff; }
+.media-item img { width:100%; height:150px; object-fit:cover; display:block; }
+.media-item .vid-ic { width:100%; height:150px; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:6px; color:#64748B; font-size:12px; }
+.media-item a.open { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(15,23,42,0); color:#fff; opacity:0; transition:all .15s; text-decoration:none; font-size:13px; font-weight:700; }
+.media-item:hover a.open { background:rgba(15,23,42,.45); opacity:1; }
+.video-box { margin-top:10px; width:100%; aspect-ratio:16/9; border:1px solid #E2E8F0; border-radius:10px; background:#0F172A; }
+
+.notes-box { margin-top:12px; }
+.notes-box textarea { width:100%; min-height:70px; font-family:inherit; font-size:13px; color:#1E293B; background:#fff; border:1px solid #E2E8F0; border-radius:9px; padding:9px 12px; outline:none; resize:vertical; }
+.notes-box textarea:focus { border-color:#F97316; }
+.dt-actions { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; align-items:center; }
+.status-select { font-family:inherit; font-size:13px; font-weight:600; color:#334155; background:#fff; border:1px solid #E2E8F0; border-radius:9px; padding:8px 12px; outline:none; }
+.status-select:focus { border-color:#F97316; }
+
+.empty { color:#94A3B8; font-size:13px; padding:16px; text-align:center; }
+.loading { color:#94A3B8; font-size:13px; padding:16px; text-align:center; }
+.mini-msg { font-size:12px; color:#64748B; }
+.mini-msg.ok { color:#059669; }
+.mini-msg.err { color:#DC2626; }
+.toast { position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(20px); background:#0F172A; color:#fff; padding:12px 22px; border-radius:12px; font-size:13.5px; font-weight:600; opacity:0; pointer-events:none; transition:all .3s; z-index:999; box-shadow:0 12px 40px rgba(0,0,0,.3); }
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+.toast.err { background:#B91C1C; }
+.confirm-overlay { position:fixed; inset:0; z-index:998; background:rgba(15,23,42,.45); display:flex; align-items:center; justify-content:center; }
+.confirm-card { background:#fff; border-radius:18px; padding:28px 32px; max-width:420px; width:90%; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.2); }
+.confirm-card h3 { font-size:17px; font-weight:800; color:#0F172A; margin-bottom:8px; }
+.confirm-card p { font-size:13px; color:#64748B; margin-bottom:20px; }
+.confirm-card .row { display:flex; gap:10px; justify-content:center; }
+</style>
+<script defer src="https://va.vercel-scripts.com/v1/script.js" data-project-id="prj_nFsuBlWcJ9VqqS4NshlJLRc6f8ic"></script>
+</head>
+<body>
+
+<!-- PASSWORD GATE (shared session unlock — same hash as site admin convention) -->
+<div class="gate-wrap" id="gate">
+  <div class="gate-card">
+    <div class="gate-ic">⭐</div>
+    <h3>Stellar Dream Admin</h3>
+    <p>Enter password to access the artist database</p>
+    <input type="password" id="pwInput" placeholder="Password" autocomplete="off" autofocus>
+    <p class="err" id="pwErr"></p>
+    <button id="pwBtn">Unlock →</button>
+  </div>
+</div>
+
+<div class="ad-wrap hidden" id="app">
+  <div class="ad-top">
+    <img class="logo" src="/assets/img/logo.png" alt="">
+    <div>
+      <h1>Artist Database</h1>
+      <div class="sub">Stellar Dream · talent management</div>
+    </div>
+    <div id="authArea"><span class="mono" id="logoutBtn" style="cursor:pointer;color:#94A3B8">logout</span></div>
+  </div>
+
+  <div class="stats" id="stats">
+    <div class="stat"><b id="stTotal">—</b><span>Total</span></div>
+    <div class="stat"><b id="stPending">—</b><span>Pending</span></div>
+    <div class="stat"><b id="stApproved">—</b><span>Approved</span></div>
+    <div class="stat"><b id="stOnHold">—</b><span>On hold</span></div>
+    <div class="stat"><b id="stRejected">—</b><span>Rejected</span></div>
+  </div>
+
+  <div class="ad-bar">
+    <h2>Artists <span class="cnt" id="cnt">0</span></h2>
+    <div class="ad-bar-r">
+      <div class="search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="q" placeholder="Search name / phone / IG…">
+      </div>
+      <div class="pills" id="pills"></div>
+      <button class="btn-p" id="addBtn">+ Add artist</button>
+    </div>
+  </div>
+
+  <!-- inline add form -->
+  <div class="add-card hidden" id="addCard">
+    <h3>Add artist manually</h3>
+    <div class="add-grid">
+      <div class="field"><label>中文名 *</label><input id="a_name_zh" placeholder="陳大文"></div>
+      <div class="field"><label>英文名</label><input id="a_name_en" placeholder="David Chan"></div>
+      <div class="field"><label>性別</label><select id="a_gender"><option value="">—</option><option>女</option><option>男</option><option>其他</option></select></div>
+      <div class="field"><label>出生年份</label><input id="a_birth_year" type="number" placeholder="2000"></div>
+      <div class="field"><label>身高 cm</label><input id="a_height_cm" type="number" step="0.5" placeholder="170"></div>
+      <div class="field"><label>體重 kg</label><input id="a_weight_kg" type="number" step="0.5" placeholder="55"></div>
+      <div class="field"><label>三圍</label><input id="a_measurements" placeholder="32-24-34"></div>
+      <div class="field"><label>鞋碼</label><input id="a_shoe_size" placeholder="EU 38"></div>
+      <div class="field"><label>地區</label><input id="a_city" placeholder="九龍"></div>
+      <div class="field"><label>電話</label><input id="a_phone" placeholder="+852 9123 4567"></div>
+      <div class="field"><label>Email</label><input id="a_email" placeholder="you@example.com"></div>
+      <div class="field"><label>IG</label><input id="a_instagram" placeholder="@username"></div>
+      <div class="field"><label>語言</label><input id="a_languages" placeholder="廣東話, 普通話, 英語"></div>
+      <div class="field full"><label>強項</label><input id="a_strengths" placeholder="平面廣告, 走秀, TVC…"></div>
+      <div class="field full"><label>備註</label><textarea id="a_notes"></textarea></div>
+    </div>
+    <div class="add-actions">
+      <button class="btn-p" id="a_save">Save artist</button>
+      <button class="btn-s" id="a_cancel">Cancel</button>
+      <span class="mini-msg" id="a_msg"></span>
+    </div>
+  </div>
+
+  <div class="ad-table" id="table">
+    <div class="tr head">
+      <div></div><div>Name</div><div>Gender / Age</div><div>Height</div><div>Strengths</div><div>Contact</div><div>Status</div><div>Applied</div>
+    </div>
+    <div class="loading" id="listLoading">Loading…</div>
+    <div class="empty hidden" id="listEmpty">No artists found</div>
+    <div id="rows"></div>
+  </div>
+
+  <!-- detail -->
+  <div class="ad-detail hidden" id="detail">
+    <div class="dt-head">
+      <h2 id="dName">—</h2>
+      <span class="badge" id="dBadge"><span class="dot"></span><span id="dBadgeTxt"></span></span>
+      <span class="dt-sub mono" id="dId"></span>
+      <div class="sp"></div>
+      <button class="btn-s xs" id="closeDetail">✕ close</button>
+    </div>
+    <div class="dt-grid">
+      <div>
+        <div class="pane" style="margin-bottom:14px">
+          <h4>Profile</h4>
+          <div id="dProfile"></div>
+        </div>
+        <div class="pane">
+          <h4>Comp cards &amp; media</h4>
+          <div id="dMedia"></div>
+        </div>
+      </div>
+      <div>
+        <div class="pane">
+          <h4>Status &amp; admin</h4>
+          <div class="chips-full" id="dStrengths"></div>
+          <div style="font-size:12.5px;color:#64748B;margin-bottom:8px" id="dLang"></div>
+          <div class="dt-actions">
+            <select class="status-select" id="dStatus">
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="on_hold">On hold</option>
+              <option value="rejected">Rejected</option>
+            </select>
+            <button class="btn-p xs" id="dSaveStatus">Save</button>
+          </div>
+          <div class="notes-box">
+            <label style="font-size:11px;font-weight:700;color:#64748B;text-transform:uppercase;letter-spacing:.3px;display:block;margin-bottom:5px">Notes</label>
+            <textarea id="dNotes" placeholder="Internal notes…"></textarea>
+            <div class="dt-actions">
+              <button class="btn-s xs" id="dSaveNotes">Save notes</button>
+            </div>
+          </div>
+          <div class="dt-actions" style="margin-top:18px">
+            <span class="sp"></span>
+            <button class="btn-danger" id="dDelete">Delete artist</button>
+          </div>
+        </div>
+        <div class="pane" style="margin-top:14px">
+          <h4>Bio</h4>
+          <p id="dBio" style="font-size:13.5px;color:#334155;line-height:1.7;white-space:pre-wrap">—</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="confirmRoot"></div>
+
+<script>
+/* ============================================================
+   Stellar Dream · Artist Database Admin
+   Access: session gate (shared 042010 hash) → /api/sd-admin
+   with the same hash as Bearer. Service key never leaves the API.
+   ============================================================ */
+var ADMIN_HASH = '668184ee33431bd19e5c7ac0f66ff9d1ee745117796eb79a4d9bef31320d51c5';
+var API = '/api/sd-admin';
+
+var A = { filter: 'all', q: '', artists: [], detail: null };
+
+function $(id) { return document.getElementById(id); }
+function escHtml(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function toast(msg, type) { var t = $('toast'); t.textContent = msg; t.className = 'toast show ' + (type || ''); clearTimeout(toast._t); toast._t = setTimeout(function(){ t.className = 'toast'; }, 2800); }
+function fmtDate(s) { if (!s) return '—'; try { return new Date(s).toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' }); } catch(e){ return '—'; } }
+function ageOf(a) { if (!a.birth_year) return ''; var y = new Date().getFullYear(); var age = y - parseInt(a.birth_year, 10); return isNaN(age) ? '' : ' · ' + age; }
+
+/* ---------- gate: sha256 of 042010 (client side) + reuse for API ---------- */
+var sessionKey = 'sd_admin_unlock';
+async function sha256(text) {
+  var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,'0'); }).join('');
+}
+async function tryUnlock() {
+  var input = $('pwInput'), btn = $('pwBtn'), err = $('pwErr');
+  var pw = input.value.trim();
+  if (!pw) return;
+  btn.disabled = true; btn.textContent = '…';
+  err.textContent = '';
+  var h = await sha256(pw);
+  if (h === ADMIN_HASH) {
+    sessionStorage.setItem(sessionKey, h);          // store the HASH (not plaintext) for API calls
+    $('gate').style.display = 'none';
+    $('app').classList.remove('hidden');
+    boot();
+  } else {
+    err.textContent = 'Incorrect password';
+    input.value = ''; input.focus();
+  }
+  btn.disabled = false; btn.textContent = 'Unlock →';
+}
+$('pwBtn').onclick = tryUnlock;
+$('pwInput').onkeydown = function(e){ if (e.key === 'Enter') tryUnlock(); };
+$('logoutBtn').onclick = function(){ sessionStorage.removeItem(sessionKey); location.reload(); };
+
+/* ---------- API ---------- */
+function api(action, body) {
+  var tok = sessionStorage.getItem(sessionKey);
+  return fetch(API + '?action=' + action, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok },
+    body: JSON.stringify(body || {})
+  }).then(function(r){ return r.json().catch(function(){ return { error:'bad_response' }; }); });
+}
+
+/* ---------- status helpers ---------- */
+var STATUSES = [
+  { v:'pending',   t:'Pending'   },
+  { v:'approved',  t:'Approved'  },
+  { v:'on_hold',   t:'On hold'   },
+  { v:'rejected',  t:'Rejected'  }
+];
+function statusText(s){ for (var i=0;i<STATUSES.length;i++) if (STATUSES[i].v===s) return STATUSES[i].t; return s || '—'; }
+function statusBadge(s){
+  var cls = ['pending','approved','on_hold','rejected'].indexOf(s) >= 0 ? s : 'pending';
+  return '<span class="badge '+cls+'"><span class="dot"></span>'+escHtml(statusText(s))+'</span>';
+}
+
+/* ---------- rendering ---------- */
+function renderPills() {
+  var el = $('pills');
+  el.innerHTML = '';
+  var items = [{ v:'all', t:'All' }].concat(STATUSES);
+  items.forEach(function(it){
+    var b = document.createElement('button');
+    b.className = 'pill' + (A.filter === it.v ? ' on' : '');
+    b.textContent = it.t;
+    b.onclick = function(){ A.filter = it.v; renderPills(); renderRows(); };
+    el.appendChild(b);
+  });
+}
+
+function renderStats(artists) {
+  $('stTotal').textContent = artists.length;
+  var c = { pending:0, approved:0, on_hold:0, rejected:0 };
+  artists.forEach(function(a){ if (c[a.status] !== undefined) c[a.status]++; });
+  $('stPending').textContent = c.pending;
+  $('stApproved').textContent = c.approved;
+  $('stOnHold').textContent = c.on_hold;
+  $('stRejected').textContent = c.rejected;
+}
+
+function filtered() {
+  var q = A.q.toLowerCase();
+  return A.artists.filter(function(a){
+    if (A.filter !== 'all' && a.status !== A.filter) return false;
+    if (!q) return true;
+    return [a.name_zh, a.name_en, a.phone, a.email, a.instagram, a.city].some(function(v){
+      return v && String(v).toLowerCase().indexOf(q) >= 0;
+    });
+  });
+}
+
+function renderRows() {
+  var rows = filtered();
+  $('cnt').textContent = rows.length;
+  $('listLoading').classList.add('hidden');
+  var box = $('rows');
+  box.innerHTML = '';
+  if (!rows.length) { $('listEmpty').classList.remove('hidden'); return; }
+  $('listEmpty').classList.add('hidden');
+  rows.forEach(function(a){
+    var div = document.createElement('div');
+    div.className = 'tr row';
+    var thumb = a.comp_card_images && a.comp_card_images[0]
+      ? '<img class="thumb" src="'+escHtml(a.comp_card_images[0])+'" alt="" loading="lazy">'
+      : '<div class="thumb">' + escHtml((a.name_zh || a.name_en || '?').slice(0,1)) + '</div>';
+    var strengths = (a.strengths || []).slice(0,3).map(function(s){ return '<span class="chip-mini">'+escHtml(s)+'</span>'; }).join('');
+    var contact = a.phone || a.email || a.instagram || '—';
+    div.innerHTML =
+      thumb +
+      '<div class="t-name"><b>'+escHtml(a.name_zh || '—')+'</b><span class="mono">'+escHtml(a.name_en || '')+'</span></div>' +
+      '<div class="t-cell">'+escHtml(a.gender || '—')+ageOf(a)+'</div>' +
+      '<div class="t-cell">'+(a.height_cm ? escHtml(a.height_cm)+'cm' : '—')+'</div>' +
+      '<div class="chips-mini">'+(strengths || '<span style="color:#CBD5E1;font-size:12px">—</span>')+'</div>' +
+      '<div class="t-cell">'+escHtml(contact)+'</div>' +
+      statusBadge(a.status) +
+      '<div class="t-cell">'+fmtDate(a.created_at)+'</div>';
+    div.onclick = function(){ openDetail(a); };
+    box.appendChild(div);
+  });
+}
+
+/* ---------- detail ---------- */
+function openDetail(a) {
+  A.detail = a;
+  $('detail').classList.remove('hidden');
+  $('dName').textContent = (a.name_zh || '—') + (a.name_en ? ' / ' + a.name_en : '');
+  $('dBadge').className = 'badge ' + ['pending','approved','on_hold','rejected'].indexOf(a.status)>=0?a.status:'pending';
+  $('dBadgeTxt').textContent = statusText(a.status);
+  $('dId').textContent = a.id ? a.id.slice(0,8).toUpperCase() : '';
+  $('dStatus').value = a.status || 'pending';
+  $('dNotes').value = a.notes || '';
+  $('dBio').textContent = a.bio || '—';
+
+  var pf = document.createElement('div');
+  var rows = [
+    ['Gender', a.gender], ['Birth year', a.birth_year], ['Age', a.birth_year ? (new Date().getFullYear() - parseInt(a.birth_year,10)) : ''],
+    ['Height', a.height_cm ? a.height_cm + ' cm' : ''], ['Weight', a.weight_kg ? a.weight_kg + ' kg' : ''],
+    ['Measurements', a.measurements], ['Shoe size', a.shoe_size], ['District', a.city],
+    ['Phone', a.phone], ['Email', a.email], ['WeChat', a.wechat], ['Instagram', a.instagram],
+    ['Applied', fmtDate(a.created_at)], ['Updated', fmtDate(a.updated_at)]
+  ];
+  rows.forEach(function(r){
+    if (!r[1]) return;
+    pf.innerHTML += '<div class="kv"><span class="k">'+r[0]+'</span><span class="v long">'+escHtml(r[1])+'</span></div>';
+  });
+  $('dProfile').innerHTML = pf.innerHTML;
+
+  $('dStrengths').innerHTML = (a.strengths || []).map(function(s){ return '<span class="chip-full">'+escHtml(s)+'</span>'; }).join('') || '<span style="color:#CBD5E1;font-size:12px">—</span>';
+  $('dLang').textContent = (a.languages || []).length ? 'Languages: ' + a.languages.join(', ') : '';
+
+  var media = '';
+  (a.comp_card_images || []).forEach(function(u){
+    media += '<div class="media-item"><img src="'+escHtml(u)+'" alt="" loading="lazy"><a class="open" href="'+escHtml(u)+'" target="_blank" rel="noopener">Open ↗</a></div>';
+  });
+  if (a.comp_card_video) {
+    media += '<div class="media-item"><div class="vid-ic">🎬<span>Showreel</span></div><a class="open" href="'+escHtml(a.comp_card_video)+'" target="_blank" rel="noopener">Open ↗</a></div>';
+    media += '<video class="video-box" src="'+escHtml(a.comp_card_video)+'" controls preload="metadata"></video>';
+  }
+  $('dMedia').innerHTML = media || '<span style="color:#CBD5E1;font-size:13px">No media uploaded</span>';
+  $('detail').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+$('closeDetail').onclick = function(){ $('detail').classList.add('hidden'); A.detail = null; };
+
+/* ---------- actions ---------- */
+$('dSaveStatus').onclick = function(){
+  var a = A.detail; if (!a) return;
+  var st = $('dStatus').value;
+  api('update', { id:a.id, status:st }).then(function(r){
+    if (r.ok) { toast('Status updated → ' + statusText(st), 'ok'); a.status = st; refresh(); }
+    else toast('Save failed', 'err');
+  });
+};
+$('dSaveNotes').onclick = function(){
+  var a = A.detail; if (!a) return;
+  api('update', { id:a.id, notes:$('dNotes').value }).then(function(r){
+    if (r.ok) { toast('Notes saved', 'ok'); a.notes = $('dNotes').value; refresh(); }
+    else toast('Save failed', 'err');
+  });
+};
+$('dDelete').onclick = function(){
+  var a = A.detail; if (!a) return;
+  var name = a.name_zh || a.name_en || 'this artist';
+  confirmBox('Delete ' + name + '?', 'This also removes their comp-card files from storage. This cannot be undone.', function(){
+    api('remove', { id:a.id }).then(function(r){
+      if (r.ok) { toast('Deleted' + (r.files_deleted ? ' ('+r.files_deleted+' files)' : ''), 'ok'); $('detail').classList.add('hidden'); A.detail = null; refresh(); }
+      else toast('Delete failed', 'err');
+    });
+  });
+};
+
+function confirmBox(title, msg, onYes) {
+  var root = $('confirmRoot');
+  root.innerHTML = '<div class="confirm-overlay"><div class="confirm-card"><h3>'+escHtml(title)+'</h3><p>'+escHtml(msg)+'</p>' +
+    '<div class="row"><button class="btn-danger" id="cfYes">Delete</button><button class="btn-s" id="cfNo">Cancel</button></div></div></div>';
+  $('cfYes').onclick = function(){ root.innerHTML = ''; onYes(); };
+  $('cfNo').onclick = function(){ root.innerHTML = ''; };
+}
+
+/* ---------- add artist ---------- */
+$('addBtn').onclick = function(){ $('addCard').classList.toggle('hidden'); };
+$('a_cancel').onclick = function(){ $('addCard').classList.add('hidden'); };
+$('a_save').onclick = function(){
+  var row = {
+    name_zh: $('a_name_zh').value.trim(),
+    name_en: $('a_name_en').value.trim() || null,
+    gender: $('a_gender').value || null,
+    birth_year: $('a_birth_year').value ? parseInt($('a_birth_year').value,10) : null,
+    height_cm: $('a_height_cm').value ? parseFloat($('a_height_cm').value) : null,
+    weight_kg: $('a_weight_kg').value ? parseFloat($('a_weight_kg').value) : null,
+    measurements: $('a_measurements').value.trim() || null,
+    shoe_size: $('a_shoe_size').value.trim() || null,
+    city: $('a_city').value.trim() || null,
+    phone: $('a_phone').value.trim() || null,
+    email: $('a_email').value.trim() || null,
+    instagram: $('a_instagram').value.trim() || null,
+    languages: $('a_languages').value.split(/[,，]/).map(function(s){return s.trim();}).filter(Boolean),
+    strengths: $('a_strengths').value.split(/[,，]/).map(function(s){return s.trim();}).filter(Boolean),
+    notes: $('a_notes').value.trim() || null
+  };
+  if (!row.name_zh) { $('a_msg').textContent = 'Chinese name required'; $('a_msg').className = 'mini-msg err'; return; }
+  $('a_msg').textContent = 'Saving…'; $('a_msg').className = 'mini-msg';
+  api('create', row).then(function(r){
+    if (r.ok) {
+      $('a_msg').textContent = 'Saved ✓'; $('a_msg').className = 'mini-msg ok';
+      ['a_name_zh','a_name_en','a_birth_year','a_height_cm','a_weight_kg','a_measurements','a_shoe_size','a_city','a_phone','a_email','a_instagram','a_languages','a_strengths','a_notes'].forEach(function(id){ $(id).value=''; });
+      $('a_gender').value = '';
+      refresh();
+      setTimeout(function(){ $('addCard').classList.add('hidden'); $('a_msg').textContent=''; }, 900);
+    } else { $('a_msg').textContent = 'Save failed'; $('a_msg').className = 'mini-msg err'; }
+  });
+};
+
+/* ---------- search ---------- */
+var qTimer;
+$('q').oninput = function(){ clearTimeout(qTimer); qTimer = setTimeout(function(){ A.q = $('q').value.trim(); renderRows(); }, 220); };
+
+/* ---------- load ---------- */
+function renderAll() {
+  renderStats(A.artists);
+  renderPills();
+  renderRows();
+}
+function refresh() {
+  api('list', { q:A.q, status: A.filter !== 'all' ? A.filter : '' }).then(function(r){
+    if (r.ok) { A.artists = r.artists || []; renderAll(); }
+    else { toast('Failed to load artists', 'err'); console.error(r); }
+  });
+}
+function boot(){
+  if (!sessionStorage.getItem(sessionKey)) return;
+  refresh();
+}
+// session already unlocked on this tab?
+if (sessionStorage.getItem(sessionKey)) { $('gate').style.display='none'; $('app').classList.remove('hidden'); boot(); }
+</script>
+</body>
+</html>

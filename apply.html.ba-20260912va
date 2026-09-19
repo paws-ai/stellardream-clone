@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>加入我們 — Stellar Dream</title>
+<link rel="icon" href="/assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/xstar.css">
+<script src="/assets/js/starfield.js"></script>
+<style>
+  :root{
+    --bg:#0a0a0a;--card:#111113;--surface2:#16161a;--text:#f4f4f5;--muted:#a1a1aa;
+    --dim:#71717a;--primary:#f97316;--accent:#fdba74;--line:rgba(255,255,255,.08);
+    --line-strong:rgba(255,255,255,.16);--radius:12px;--radius-lg:18px;
+  }
+  html{background:var(--bg);color:var(--text);font-family:'Inter','Noto Sans TC',system-ui,sans-serif;overflow-x:clip}
+  body{margin:0;background:var(--bg);overflow-x:clip}
+  .i18n{font-family:inherit}
+  .nav{position:sticky;top:0;z-index:100;background:rgba(10,10,10,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:28px}
+  .nav-logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--text);text-decoration:none}
+  .nav-logo img{width:30px;height:30px;border-radius:8px}
+  .nav-links{display:flex;gap:22px;list-style:none;margin:0;padding:0;margin-left:auto}
+  .nav-links a{color:var(--muted);font-size:14px;font-weight:500;text-decoration:none;transition:color .2s}
+  .nav-links a:hover{color:var(--primary)}
+  .lang-btn{background:transparent;border:1px solid var(--line-strong);color:var(--muted);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:600;cursor:pointer;transition:all .2s}
+  .lang-btn:hover{border-color:var(--primary);color:var(--primary)}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:6px}
+  .burger span{display:block;width:22px;height:2px;background:var(--text);margin:5px 0;border-radius:2px}
+  .mobile-menu{display:none;flex-direction:column;gap:14px;padding:18px 24px 26px;border-bottom:1px solid var(--line);background:rgba(10,10,10,.96)}
+  .mobile-menu a{color:var(--muted);font-size:15px;text-decoration:none}
+  @media (max-width:820px){.nav-links,.nav-cta{display:none}.burger{display:block}.mobile-menu.open{display:flex}}
+  @media (min-width:821px){.mobile-menu{display:none!important}}
+
+  .wrap{max-width:860px;margin:0 auto;padding:64px 24px 96px}
+  .hero-sm{text-align:center;margin-bottom:48px}
+  .hero-sm .tag{color:var(--primary);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  .hero-sm h1{font-size:clamp(30px,4.5vw,46px);font-weight:900;letter-spacing:-.02em;margin:12px 0 14px;line-height:1.2}
+  .hero-sm h1 .accent{background:linear-gradient(100deg,var(--primary),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-sm p{color:var(--muted);font-size:15.5px;max-width:560px;margin:0 auto;line-height:1.7}
+  .steps{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .steps span{font-size:12.5px;font-weight:600;color:var(--muted);border:1px solid var(--line-strong);border-radius:999px;padding:7px 14px;background:var(--card)}
+  .steps b{color:var(--primary)}
+
+  .form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:clamp(24px,4vw,40px)}
+  .form h2{font-size:17px;font-weight:800;margin:34px 0 18px;padding-top:26px;border-top:1px solid var(--line);letter-spacing:-.01em}
+  .form h2:first-child{margin-top:0;padding-top:0;border-top:0}
+  .form h2 .step{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;background:linear-gradient(120deg,var(--primary),var(--accent));color:#fff;font-size:12.5px;font-weight:800;margin-right:10px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:640px){.form-grid{grid-template-columns:1fr}}
+  .field{display:flex;flex-direction:column;gap:7px}
+  .field.full{grid-column:1/-1}
+  .field label{font-size:12.5px;font-weight:600;color:#d4d4d8}
+  .field label em{color:var(--dim);font-weight:500;font-style:normal;font-size:11.5px;margin-left:6px}
+  .field input,.field textarea,.field select{background:var(--surface2);border:1px solid var(--line-strong);color:var(--text);border-radius:var(--radius);padding:13px 15px;font-size:14.5px;font-family:inherit;outline:none;transition:border .2s;width:100%;box-sizing:border-box}
+  .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--primary)}
+  .field textarea{min-height:110px;resize:vertical}
+  .field .hint{color:var(--dim);font-size:11.5px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{border:1px solid var(--line-strong);background:var(--surface2);color:var(--muted);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;transition:all .18s;user-select:none}
+  .chip:hover{border-color:var(--primary);color:var(--primary)}
+  .chip.on{background:linear-gradient(120deg,var(--primary),var(--accent));color:#fff;border-color:transparent}
+
+  .drop{border:2px dashed var(--line-strong);border-radius:var(--radius-lg);padding:38px 20px;text-align:center;cursor:pointer;transition:all .2s;background:var(--surface2);position:relative}
+  .drop:hover,.drop.drag{border-color:var(--primary);background:rgba(249,115,22,.05)}
+  .drop .big{font-size:30px;margin-bottom:8px}
+  .drop p{margin:0;color:var(--muted);font-size:14px}
+  .drop p b{color:var(--text)}
+  .drop .sub{color:var(--dim);font-size:12px;margin-top:6px}
+  .drop input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+  .up-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin-top:16px}
+  .up-item{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line-strong);background:var(--surface2)}
+  .up-item img{width:100%;height:130px;object-fit:cover;display:block}
+  .up-item .vid{width:100%;height:130px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:var(--muted);font-size:12px;background:#0d0d10}
+  .up-item .vid .big{font-size:26px}
+  .up-item .rm{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:8px;background:rgba(0,0,0,.72);color:#fff;border:0;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+  .up-item .nm{position:absolute;left:6px;right:6px;bottom:6px;font-size:10.5px;color:#fff;background:rgba(0,0,0,.6);padding:4px 8px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .submit-row{display:flex;align-items:center;gap:14px;margin-top:30px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;border-radius:var(--radius);cursor:pointer;text-decoration:none;transition:all .2s;border:0;font-family:inherit}
+  .btn-primary{background:linear-gradient(120deg,var(--primary),var(--accent));color:#fff;padding:15px 34px;font-size:15px;box-shadow:0 8px 30px rgba(249,115,22,.3)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 12px 40px rgba(249,115,22,.42)}
+  .btn-primary:disabled{opacity:.55;cursor:not-allowed;transform:none}
+  .submit-row .note{color:var(--dim);font-size:12.5px;max-width:400px;line-height:1.6}
+
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#111113;border:1px solid rgba(249,115,22,.4);color:var(--text);padding:12px 22px;border-radius:12px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:all .3s;z-index:999;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .toast.err{border-color:rgba(239,68,68,.5)}
+  .toast.ok{border-color:rgba(74,222,128,.4)}
+
+  #donePanel{display:none;text-align:center;padding:80px 20px}
+  #donePanel .ic{font-size:54px;margin-bottom:18px}
+  #donePanel h2{font-size:26px;font-weight:900;margin-bottom:12px}
+  #donePanel p{color:var(--muted);font-size:15px;line-height:1.8;max-width:480px;margin:0 auto}
+  #donePanel .ref{margin-top:22px;font-size:12.5px;color:var(--dim)}
+  #donePanel .btn{margin-top:28px}
+  .loading{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-3px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .footer{border-top:1px solid var(--line);padding:46px 0 26px;text-align:center;color:var(--dim);font-size:12.5px;background:var(--bg)}
+  .footer a{color:var(--muted);text-decoration:none;margin:0 10px}
+  .footer a:hover{color:var(--primary)}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="siteNav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo"><img src="/assets/img/logo.png" alt="Stellar Dream">Stellar Dream</a>
+    <ul class="nav-links">
+      <li><a href="/#about">關於我們</a></li>
+      <li><a href="/services">服務</a></li>
+      <li><a href="/apply" style="color:var(--primary)">加入我們</a></li>
+      <li><a href="/#contact">聯絡我們</a></li>
+    </ul>
+    <a href="/" class="btn btn-primary btn-sm nav-cta" style="padding:8px 18px;font-size:13px;text-decoration:none">返回主頁</a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="/#about">關於我們</a>
+    <a href="/services">服務</a>
+    <a href="/apply">加入我們</a>
+    <a href="/#contact">聯絡我們</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hero-sm">
+    <div class="tag">Join Stellar Dream</div>
+    <h1>加入我們 <span class="accent">成為星級人才</span></h1>
+    <p>填寫以下表格，附上你的 Comp Card 相片及影片。我們的團隊會在 3–5 個工作天內與你聯絡。</p>
+    <div class="steps">
+      <span><b>1</b> 填寫資料</span>
+      <span><b>2</b> 上傳相片／影片</span>
+      <span><b>3</b> 團隊審核回覆</span>
+    </div>
+  </div>
+
+  <!-- ============ SUCCESS ============ -->
+  <div id="donePanel">
+    <div class="ic">🎉</div>
+    <h2>申請已成功提交！</h2>
+    <p>多謝你加入 Stellar Dream！我們已收到你的申請，團隊會於 3–5 個工作天內審核並與你聯絡。<br><br>如想加快處理，可直接 WhatsApp / 聯絡我們。</p>
+    <div class="ref" id="doneRef"></div>
+    <a href="/" class="btn btn-primary">返回主頁</a>
+  </div>
+
+  <!-- ============ FORM ============ -->
+  <form class="form" id="artistForm" novalidate>
+    <h2><span class="step">1</span>個人資料 Personal Details</h2>
+    <div class="form-grid">
+      <div class="field">
+        <label>中文姓名 <em>*</em></label>
+        <input name="name_zh" required placeholder="陳大文">
+      </div>
+      <div class="field">
+        <label>英文名／藝名 <em>English name / Stage name</em></label>
+        <input name="name_en" placeholder="David Chan">
+      </div>
+      <div class="field">
+        <label>性別 <em>Gender</em></label>
+        <select name="gender">
+          <option value="">請選擇</option>
+          <option value="女">女 Female</option>
+          <option value="男">男 Male</option>
+          <option value="其他">其他 Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>出生年份 <em>Birth year</em></label>
+        <input name="birth_year" type="number" min="1970" max="2020" placeholder="2000">
+      </div>
+      <div class="field">
+        <label>身高 (cm) <em>Height</em></label>
+        <input name="height_cm" type="number" step="0.5" min="120" max="220" placeholder="170">
+      </div>
+      <div class="field">
+        <label>體重 (kg) <em>Weight</em></label>
+        <input name="weight_kg" type="number" step="0.5" min="30" max="200" placeholder="55">
+      </div>
+      <div class="field">
+        <label>三圍 Measurements</label>
+        <input name="measurements" placeholder="32-24-34">
+      </div>
+      <div class="field">
+        <label>鞋碼 Shoe size</label>
+        <input name="shoe_size" placeholder="EU 38 / US 7">
+      </div>
+      <div class="field full">
+        <label>現居地區 <em>District</em></label>
+        <input name="city" placeholder="九龍 / 新界 / 香港島">
+      </div>
+    </div>
+
+    <h2><span class="step">2</span>聯絡方式 Contact</h2>
+    <div class="form-grid">
+      <div class="field">
+        <label>電話 / WhatsApp <em>*</em></label>
+        <input name="phone" required placeholder="+852 9123 4567">
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input name="email" type="email" placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label>WeChat / LINE</label>
+        <input name="wechat" placeholder="ID">
+      </div>
+      <div class="field">
+        <label>Instagram</label>
+        <input name="instagram" placeholder="@username">
+      </div>
+      <div class="field full">
+        <label>能操語言 <em>Languages</em></label>
+        <div class="chips" id="langChips" data-field="languages"></div>
+      </div>
+    </div>
+
+    <h2><span class="step">3</span>強項與經驗 Strengths</h2>
+    <div class="field full">
+      <label>強項 <em>可選多項</em></label>
+      <div class="chips" id="strengthChips" data-field="strengths"></div>
+    </div>
+    <div class="field full" style="margin-top:18px">
+      <label>自我介紹 / 經驗 <em>Bio &amp; experience</em></label>
+      <textarea name="bio" placeholder="簡單介紹自己、過往演出／拍攝／比賽經驗等……"></textarea>
+    </div>
+
+    <h2><span class="step">4</span>Comp Card 相片</h2>
+    <div class="field full">
+      <label>上傳 Comp Card 相片 <em>JPG / PNG，可多張</em></label>
+      <div class="drop" id="imgDrop">
+        <input type="file" id="imgInput" accept="image/*" multiple>
+        <div class="big">📸</div>
+        <p><b>拖放或點擊上傳</b>（最多 6 張）</p>
+        <p class="sub">正面、側面、全身照更佳 · 每張 ≤ 10MB</p>
+      </div>
+      <div class="up-list" id="imgList"></div>
+    </div>
+
+    <h2><span class="step">5</span>Showreel 影片 <em style="margin-left:8px;font-size:12px">(選填)</em></h2>
+    <div class="field full">
+      <label>上傳 Showreel / 演出影片 <em>MP4 / MOV，≤ 100MB</em></label>
+      <div class="drop" id="vidDrop">
+        <input type="file" id="vidInput" accept="video/*">
+        <div class="big">🎬</div>
+        <p><b>拖放或點擊上傳</b>（最多 1 條）</p>
+        <p class="sub">片段長度建議 1–3 分鐘</p>
+      </div>
+      <div class="up-list" id="vidList" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))"></div>
+    </div>
+
+    <div class="submit-row">
+      <button type="submit" class="btn btn-primary" id="submitBtn">提交申請 Submit →</button>
+      <span class="note">提交即代表你同意我們使用以上資料作人才配對及篩選用途。</span>
+    </div>
+  </form>
+</div>
+
+<div class="footer">
+  <a href="/">Stellar Dream</a> · <a href="mailto:stellardreamhk@gmail.com">stellardreamhk@gmail.com</a> · <a href="https://www.instagram.com/stellardreamproduction/" target="_blank" rel="noopener">Instagram</a>
+  <div style="margin-top:10px">Flat F, 27/F, Shield Industrial Centre, Tsuen Wan, N.T.</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ Stellar Dream · Artist Application ============
+   anon-key only: public form may INSERT a row + upload to sd-compcards.
+   RLS: anon insert (status forced pending), storage insert into bucket only. */
+const SUPABASE_URL = 'https://jdbzhwfnocarfawdbakd.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpkYnpod2Zub2NhcmZhd2RiYWtkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODExMTM3OTEsImV4cCI6MjA5NjY4OTc5MX0.qzixHv9fdCr1wJ7D3rGGaB_dXDa_PNrc-WLxeSskXKU';
+const BUCKET = 'sd-compcards';
+
+/* ---------- i18n ---------- */
+const I18N = {
+  required: ['請填寫此欄位', 'Required'],
+  phone: ['請填寫有效電話號碼', 'Enter a valid phone'],
+  imgType: ['只接受 JPG / PNG / WEBP 相片', 'JPG / PNG / WEBP only'],
+  vidType: ['只接受 MP4 / MOV / WebM 影片', 'MP4 / MOV / WebM only'],
+  imgSize: ['相片不可超過 10MB', 'Max 10MB per image'],
+  vidSize: ['影片不可超過 100MB', 'Max 100MB'],
+  imgCount: ['最多上傳 6 張相片', 'Max 6 images'],
+  uploading: ['上傳中，請稍候……', 'Uploading…'],
+  submitting: ['提交中……', 'Submitting…'],
+  success: ['申請已提交！', 'Application submitted!'],
+  errUpload: ['上傳失敗，請重試', 'Upload failed, try again'],
+  errSubmit: ['提交失敗，請重試', 'Submit failed, try again'],
+};
+let lang = (localStorage.getItem('sd_lang') === 'en') ? 'en' : 'zh';
+const tr = (k) => I18N[k][lang === 'zh' ? 0 : 1];
+
+/* ---------- helpers ---------- */
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => document.querySelectorAll(s);
+function toast(msg, type) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + (type || '');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.className = 'toast', 3200);
+}
+function escHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* ---------- chips ---------- */
+function buildChips(container, options) {
+  container.innerHTML = '';
+  options.forEach(opt => {
+    const c = document.createElement('span');
+    c.className = 'chip';
+    c.textContent = opt;
+    c.onclick = () => c.classList.toggle('on');
+    container.appendChild(c);
+  });
+}
+buildChips($('#langChips'), ['廣東話', '普通話', '英語', '日語', '韓語', '國語', '其他']);
+buildChips($('#strengthChips'), ['平面廣告', '時裝走秀', 'TVC／微電影', '電影／電視劇', '舞蹈', '唱歌', '主持', 'KOL／直播', '運動／武術', '親子／童星', '其他']);
+
+/* ---------- file upload state ---------- */
+let imgFiles = [];
+let vidFile = null;
+
+const IMG_DROP = $('#imgDrop'), IMG_INPUT = $('#imgInput'), IMG_LIST = $('#imgList');
+const VID_DROP = $('#vidDrop'), VID_INPUT = $('#vidInput'), VID_LIST = $('#vidList');
+
+function renderImgList() {
+  IMG_LIST.innerHTML = '';
+  imgFiles.forEach((f, i) => {
+    const url = URL.createObjectURL(f);
+    const div = document.createElement('div');
+    div.className = 'up-item';
+    div.innerHTML = `<img src="${url}" alt=""><button type="button" class="rm" data-i="${i}">✕</button><span class="nm">${escHtml(f.name)}</span>`;
+    div.querySelector('.rm').onclick = () => { imgFiles.splice(i, 1); renderImgList(); };
+    IMG_LIST.appendChild(div);
+  });
+}
+function renderVidList() {
+  VID_LIST.innerHTML = '';
+  if (!vidFile) return;
+  const div = document.createElement('div');
+  div.className = 'up-item';
+  const ext = vidFile.name.split('.').pop().toUpperCase();
+  div.innerHTML = `<div class="vid"><span class="big">🎬</span><span>${escHtml(ext)} · ${(vidFile.size/1024/1024).toFixed(1)}MB</span></div><button type="button" class="rm">✕</button><span class="nm">${escHtml(vidFile.name)}</span>`;
+  div.querySelector('.rm').onclick = () => { vidFile = null; renderVidList(); };
+  VID_LIST.appendChild(div);
+}
+
+IMG_INPUT.onchange = (e) => {
+  if (imgFiles.length + e.target.files.length > 6) { toast(tr('imgCount'), 'err'); return; }
+  [...e.target.files].forEach(f => {
+    if (!/image\/(jpeg|png|webp)/.test(f.type)) { toast(tr('imgType'), 'err'); return; }
+    if (f.size > 10 * 1024 * 1024) { toast(tr('imgSize'), 'err'); return; }
+    imgFiles.push(f);
+  });
+  renderImgList();
+  IMG_INPUT.value = '';
+};
+VID_INPUT.onchange = (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  if (!/video\/(mp4|quicktime|webm)/.test(f.type)) { toast(tr('vidType'), 'err'); return; }
+  if (f.size > 100 * 1024 * 1024) { toast(tr('vidSize'), 'err'); return; }
+  vidFile = f;
+  renderVidList();
+  VID_INPUT.value = '';
+};
+[IMG_DROP, VID_DROP].forEach(d => {
+  d.addEventListener('dragover', (e) => { e.preventDefault(); d.classList.add('drag'); });
+  d.addEventListener('dragleave', () => d.classList.remove('drag'));
+  d.addEventListener('drop', (e) => {
+    e.preventDefault(); d.classList.remove('drag');
+    if (d === IMG_DROP) {
+      const dt = new DataTransfer(); dt.items.add(e.dataTransfer.files[0]);
+      IMG_INPUT.files = dt.files; IMG_INPUT.dispatchEvent(new Event('change'));
+    } else {
+      const dt = new DataTransfer(); dt.items.add(e.dataTransfer.files[0]);
+      VID_INPUT.files = dt.files; VID_INPUT.dispatchEvent(new Event('change'));
+    }
+  });
+});
+// multi-drop for images
+IMG_DROP.addEventListener('drop', (e) => {
+  e.preventDefault(); IMG_DROP.classList.remove('drag');
+  const files = [...e.dataTransfer.files];
+  if (!files.length) return;
+  if (imgFiles.length + files.length > 6) { toast(tr('imgCount'), 'err'); return; }
+  [...e.dataTransfer.files].forEach(f => {
+    if (!/image\/(jpeg|png|webp)/.test(f.type)) { toast(tr('imgType'), 'err'); return; }
+    if (f.size > 10 * 1024 * 1024) { toast(tr('imgSize'), 'err'); return; }
+    imgFiles.push(f);
+  });
+  renderImgList();
+});
+
+/* ---------- upload to Supabase storage (anon) ---------- */
+async function upload(file, kind) {
+  const ts = Date.now();
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+  const path = `${ts}_${kind}_${safeName}`;
+  const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET}/${path}`, {
+    method: 'POST',
+    headers: { apikey: SUPABASE_ANON, Authorization: 'Bearer ' + SUPABASE_ANON,
+      'Content-Type': file.type, 'x-upsert': 'false' },
+    body: file
+  });
+  if (!res.ok) throw new Error('upload_failed ' + res.status);
+  return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${path}`;
+}
+
+/* ---------- form submit ---------- */
+$('#artistForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const btn = $('#submitBtn');
+
+  // validate
+  const nameZh = form.name_zh.value.trim();
+  const phone = form.phone.value.trim();
+  if (!nameZh) { toast(tr('required'), 'err'); form.name_zh.focus(); return; }
+  if (!phone) { toast(tr('required'), 'err'); form.phone.focus(); return; }
+
+  btn.disabled = true;
+  btn.innerHTML = '<span class="loading"></span> 上傳中……';
+
+  try {
+    // 1. upload files
+    const imgUrls = [];
+    for (const f of imgFiles) imgUrls.push(await upload(f, 'img'));
+    let vidUrl = null;
+    if (vidFile) vidUrl = await upload(vidFile, 'vid');
+
+    // 2. insert row (anon, RLS forces pending)
+    btn.innerHTML = '<span class="loading"></span> 提交中……';
+    const languages = [...$$('#langChips .chip.on')].map(c => c.textContent);
+    const strengths = [...$$('#strengthChips .chip.on')].map(c => c.textContent);
+    const row = {
+      name_zh: nameZh,
+      name_en: form.name_en.value.trim() || null,
+      gender: form.gender.value || null,
+      birth_year: form.birth_year.value ? parseInt(form.birth_year.value, 10) : null,
+      height_cm: form.height_cm.value ? parseFloat(form.height_cm.value) : null,
+      weight_kg: form.weight_kg.value ? parseFloat(form.weight_kg.value) : null,
+      measurements: form.measurements.value.trim() || null,
+      shoe_size: form.shoe_size.value.trim() || null,
+      city: form.city.value.trim() || null,
+      phone: phone,
+      email: form.email.value.trim() || null,
+      wechat: form.wechat.value.trim() || null,
+      instagram: form.instagram.value.trim() || null,
+      languages: languages.length ? languages : null,
+      strengths: strengths.length ? strengths : null,
+      bio: form.bio.value.trim() || null,
+      comp_card_images: imgUrls.length ? imgUrls : null,
+      comp_card_video: vidUrl
+    };
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/sd_artists`, {
+      method: 'POST',
+      headers: { apikey: SUPABASE_ANON, Authorization: 'Bearer ' + SUPABASE_ANON,
+        'Content-Type': 'application/json', Prefer: 'return=representation' },
+      body: JSON.stringify(row)
+    });
+    if (!res.ok) {
+      const d = await res.json().catch(() => ({}));
+      throw new Error('insert_failed ' + res.status + ' ' + JSON.stringify(d));
+    }
+    const data = await res.json();
+    const id = (data && data[0] && data[0].id) ? data[0].id : '';
+    $('#doneRef').textContent = id ? `申請編號：${id.slice(0, 8).toUpperCase()}` : '';
+    form.style.display = 'none';
+    $('#donePanel').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (err) {
+    console.error(err);
+    toast(tr('errSubmit'), 'err');
+    btn.disabled = false;
+    btn.innerHTML = '提交申請 Submit →';
+    const form = $('#artistForm');
+    form.style.display = 'block';
+    $('#donePanel').style.display = 'none';
+  }
+});
+
+/* ---------- mobile nav ---------- */
+$('#burger').onclick = () => $('#mobileMenu').classList.toggle('open');
+
+/* ---------- starfield: auto-initialized by starfield.js (canvas.starfield) ---------- */
+</script>
+
+<!-- starfield canvas -->
+<div class="starfield-bg" aria-hidden="true"><canvas id="sd-starfield" class="starfield"></canvas></div>
+
+</body>
+</html>
