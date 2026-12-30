@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+:root{--bg:#05050a;--surface:#0c0c14;--surface2:#11111b;--line:rgba(255,255,255,.08);--text:#fff;--muted:#a1a1b3;--dim:#6b6b7d;--a:#8b5cf6;--b:#3b82f6;--gold:#d4af37;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:'Inter','Noto Sans TC',sans-serif;background:var(--bg);color:var(--text);width:816px;height:1056px;overflow:hidden;position:relative}
+.bg-glow{position:absolute;inset:0;pointer-events:none;z-index:0}
+.blob{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(120px);opacity:.5}
+.gl1{background:#3b82f6;top:-140px;left:-120px}
+.gl2{background:#8b5cf6;bottom:-160px;right:-120px}
+.grid{position:absolute;inset:0;opacity:.5;z-index:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px}
+.wrap{position:relative;z-index:2;height:100%;padding:32px 40px;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--a),var(--b));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
+.brand-name{font-size:18px;font-weight:800}
+.brand-sub{font-size:10px;color:var(--dim);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
+.tag{font-size:10px;color:var(--a);border:1px solid rgba(139,92,246,.4);background:rgba(139,92,246,.1);padding:5px 12px;border-radius:999px;font-weight:600;letter-spacing:.8px}
+.kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--b);font-weight:700;margin-bottom:7px}
+h1{font-size:31px;font-weight:900;line-height:1.12;letter-spacing:-.5px;margin-bottom:10px}
+h1 .grad{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:13px;color:var(--muted);line-height:1.55;max-width:720px;margin-bottom:18px}
+.proof{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.pcard .n{font-size:19px;font-weight:900;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+.pcard .t{font-size:8.8px;color:var(--dim);letter-spacing:.3px;text-transform:uppercase;margin-top:4px;line-height:1.3}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:16px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+.box h3{font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.box h3 .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.box ul{list-style:none}
+.box li{font-size:11px;color:var(--muted);line-height:1.5;padding-left:13px;position:relative;margin-bottom:6px}
+.box li::before{content:'';position:absolute;left:0;top:6px;width:5px;height:5px;border-radius:50%;background:var(--b)}
+.box li b{color:var(--text);font-weight:700}
+.events{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.ev{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;position:relative;overflow:hidden}
+.evtag{position:absolute;top:13px;right:15px;font-size:9px;letter-spacing:1px;text-transform:uppercase;font-weight:700;color:var(--gold);border:1px solid rgba(212,175,55,.35);padding:3px 8px;border-radius:999px}
+.ev h3{font-size:15px;font-weight:900;margin-bottom:5px}
+.ev p{font-size:10.8px;color:var(--dim);line-height:1.5;margin-bottom:7px}
+.ev .meta{font-size:10.2px;color:var(--a);font-weight:600}
+footer{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px}
+.foot-info{font-size:10px;color:var(--dim);line-height:1.6}
+.foot-info b{color:var(--muted)}
+.btn{background:linear-gradient(90deg,var(--a),var(--b));color:#fff;font-weight:800;font-size:12px;padding:10px 20px;border-radius:999px;letter-spacing:.3px}
+</style></head>
+<body>
+<div class="bg-glow"><div class="blob gl1"></div><div class="blob gl2"></div></div>
+<div class="grid"></div>
+<div class="wrap">
+<header><div class="brand"><div class="logo">SD</div><div><div class="brand-name">Stellar Dream Production</div><div class="brand-sub">Limited &middot; HK + Mainland MCN</div></div></div><div class="tag">PARTNER WITH US 2027</div></header>
+<div class="kicker">Corporate Sponsorship &amp; Strategic Partnership</div>
+<h1>Why the world's leading brands <span class="grad">Stellar Dream</span> choose as their stage</h1>
+<div class="lede">We run the youth-entertainment engine of Hong Kong &amp; the Greater Bay Area — a '4-in-1 Dream Team' (Model Management + Video Production + Brand Image + Social Media) wired into a licensed Mainland MCN. Sponsor one flagship activation and put your brand in front of a generation — live and on every screen.</div>
+<div class="proof"><div class="pcard"><div class="n">95+</div><div class="t">Signed models & full KOL network</div></div><div class="pcard"><div class="n">400–500K</div><div class="t">Views per single viral video</div></div><div class="pcard"><div class="n">10,000+</div><div class="t">Followers scaled per launch</div></div><div class="pcard"><div class="n">Red Bull</div><div class="t">Tier-brand sponsorship secured</div></div><div class="pcard"><div class="n">2</div><div class="t">Dual HK + Mainland licenses</div></div></div>
+<div class="grid2"><div class="box"><h3><span class="dot" style="background:#3b82f6"></span>A living channel, not a one-off ad</h3><ul><li>Buy access to a <b>year-round operating engine</b> — every event films a reality series that lives on YouTube &amp; Reels.</li><li><b>Offline spend → online traffic</b> — a closed loop. Collect sponsorships live, keep earning views long after the show.</li><li>Reach <b>Gen Z / Millennial fans &amp; families</b> — QR live voting, sampling, pop-up retail, stage branding.</li></ul></div><div class="box"><h3><span class="dot" style="background:#8b5cf6"></span>Credibility you can attach your name to</h3><ul><li><b>Film-grade talent:</b> signed actor Joseph Fan — Golden Rooster Awards shortlist.</li><li><b>Red Bull-tier</b> international sponsorship already secured — we package flagship deals.</li><li><b>Proven reach:</b> our 'Indelible Ink' formula scaled artists past 10,000 followers at 400–500K views per video.</li></ul></div><div class="box"><h3><span class="dot" style="background:#d4af37"></span>Your product lives inside the content</h3><ul><li>Natural placements: <b>beverages, sportswear, beauty, tech</b> — not interruption, but story.</li><li>Custom contestant challenge tasks + <b>priority micro-drama script placement</b>.</li><li>Zero agency markup — <b>95+ vetted models &amp; KOLs</b> on direct call for ambassadors, livestreams, activations.</li></ul></div><div class="box"><h3><span class="dot" style="background:#3b82f6"></span>Your money is protected by design</h3><ul><li>Sponsorships <b>pre-sold &amp; cost-locked</b> before major production outlays.</li><li>Event insurance, <b>indoor backup venues</b>, multi-platform livestream contingency.</li><li>Light-asset talent (low base + 0% commission) — your budget flows to <b>reach, not payroll</b>.</li></ul></div></div>
+<div class="events"><div class="ev"><span class="evtag">Flagship 2027</span><h3>STAR STAGE 2027</h3><p>K-Pop Cover Dance Competition &amp; Festival — Group A (10–17) &amp; Group B (18+), Solo + Crew, DJ Night, Random Play Dance. Gen Z, families and creators on stage and in the audience.</p><div class="meta">Grand Finale &middot; Feb 13, 2027 &middot; AQUABEAT, Kwun Tong Waterfront</div></div><div class="ev"><span class="evtag">Season 2</span><h3>STAR VOCAL</h3><p>Youth singing competition discovering Greater Bay Area talent — title &amp; episode sponsorships, branded contestant challenges, original music &amp; soundtrack placement.</p><div class="meta">Year-round mall &amp; waterfront activations &middot; Festival Walk BIGBANG network</div></div></div>
+<footer><div class="foot-info"><b>Stellar Dream Production Limited</b> (HK) &middot; <b>Shenzhen Xinxingyi Culture Media Co.</b> (Mainland MCN)<br>stellardreamhk.com &middot; <b>Partnerships:</b> stellardream852@gmail.com<br>Instagram @stellardreamproduction &middot; YouTube: 續拍 Keeprolling</div><div class="btn">Let's build your flagship stage</div></footer>
+</div></body></html>

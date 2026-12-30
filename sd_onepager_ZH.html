@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+:root{--bg:#05050a;--surface:#0c0c14;--surface2:#11111b;--line:rgba(255,255,255,.08);--text:#fff;--muted:#a1a1b3;--dim:#6b6b7d;--a:#8b5cf6;--b:#3b82f6;--gold:#d4af37;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:'Inter','Noto Sans TC',sans-serif;background:var(--bg);color:var(--text);width:816px;height:1056px;overflow:hidden;position:relative}
+.bg-glow{position:absolute;inset:0;pointer-events:none;z-index:0}
+.blob{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(120px);opacity:.5}
+.gl1{background:#3b82f6;top:-140px;left:-120px}
+.gl2{background:#8b5cf6;bottom:-160px;right:-120px}
+.grid{position:absolute;inset:0;opacity:.5;z-index:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px}
+.wrap{position:relative;z-index:2;height:100%;padding:32px 40px;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--a),var(--b));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
+.brand-name{font-size:18px;font-weight:800}
+.brand-sub{font-size:10px;color:var(--dim);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
+.tag{font-size:10px;color:var(--a);border:1px solid rgba(139,92,246,.4);background:rgba(139,92,246,.1);padding:5px 12px;border-radius:999px;font-weight:600;letter-spacing:.8px}
+.kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--b);font-weight:700;margin-bottom:7px}
+h1{font-size:31px;font-weight:900;line-height:1.12;letter-spacing:-.5px;margin-bottom:10px}
+h1 .grad{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:13px;color:var(--muted);line-height:1.55;max-width:720px;margin-bottom:18px}
+.proof{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.pcard .n{font-size:19px;font-weight:900;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+.pcard .t{font-size:8.8px;color:var(--dim);letter-spacing:.3px;text-transform:uppercase;margin-top:4px;line-height:1.3}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:16px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+.box h3{font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.box h3 .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.box ul{list-style:none}
+.box li{font-size:11px;color:var(--muted);line-height:1.5;padding-left:13px;position:relative;margin-bottom:6px}
+.box li::before{content:'';position:absolute;left:0;top:6px;width:5px;height:5px;border-radius:50%;background:var(--b)}
+.box li b{color:var(--text);font-weight:700}
+.events{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.ev{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;position:relative;overflow:hidden}
+.evtag{position:absolute;top:13px;right:15px;font-size:9px;letter-spacing:1px;text-transform:uppercase;font-weight:700;color:var(--gold);border:1px solid rgba(212,175,55,.35);padding:3px 8px;border-radius:999px}
+.ev h3{font-size:15px;font-weight:900;margin-bottom:5px}
+.ev p{font-size:10.8px;color:var(--dim);line-height:1.5;margin-bottom:7px}
+.ev .meta{font-size:10.2px;color:var(--a);font-weight:600}
+footer{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px}
+.foot-info{font-size:10px;color:var(--dim);line-height:1.6}
+.foot-info b{color:var(--muted)}
+.btn{background:linear-gradient(90deg,var(--a),var(--b));color:#fff;font-weight:800;font-size:12px;padding:10px 20px;border-radius:999px;letter-spacing:.3px}
+</style></head>
+<body>
+<div class="bg-glow"><div class="blob gl1"></div><div class="blob gl2"></div></div>
+<div class="grid"></div>
+<div class="wrap">
+<header><div class="brand"><div class="logo">SD</div><div><div class="brand-name">Stellar Dream Production</div><div class="brand-sub">香港總部 &middot; 內地 MCN</div></div></div><div class="tag">2027 合作夥伴</div></header>
+<div class="kicker">企業贊助與策略合作方案</div>
+<h1>為何全球領導品牌 <span class="grad">星輝夢工場</span> 選擇作為其舞台</h1>
+<div class="lede">我們是香港及大灣區青年娛樂引擎——「四合一夢幻團隊」（模特經紀＋影片製作＋品牌形象＋社交媒體），並聯通內地合規 MCN。贊助一次旗艦活動，讓你的品牌在現場與所有屏幕上觸達整個世代。</div>
+<div class="proof"><div class="pcard"><div class="n">95+</div><div class="t">簽約模特與完整 KOL 網絡</div></div><div class="pcard"><div class="n">40–50萬</div><div class="t">單款爆紅影片觀看次數</div></div><div class="pcard"><div class="n">1萬+</div><div class="t">每次孵化增粉數</div></div><div class="pcard"><div class="n">Red Bull</div><div class="t">國際品牌贊助實績</div></div><div class="pcard"><div class="n">2</div><div class="t">香港＋內地雙牌照</div></div></div>
+<div class="grid2"><div class="box"><h3><span class="dot" style="background:#3b82f6"></span>一個持續運作的舞台，不是一次性廣告</h3><ul><li>投入即進入<b>全年營運引擎</b>——每場活動皆製作紀實真人秀，於 YouTube 及 Reels 長期放送。</li><li><b>線下投入→線上流量</b>：閉合迴路。現場收取贊助，演出結束後持續帶來觀看。</li><li>直接觸達<b>Z世代 / 千禧世代粉絲與家庭</b>——QR即時投票、產品試用、快閃店、舞台品牌展示。</li></ul></div><div class="box"><h3><span class="dot" style="background:#8b5cf6"></span>值得你掛上名字的信譽</h3><ul><li><b>影視級人才：</b>簽約影星范嘉豪——金雞獎入圍演員。</li><li><b>Red Bull 級</b>國際品牌贊助已成功取得——我們擅長大型旗艦合作方案。</li><li><b>實證觸達力：</b>「Indelible Ink」孵化模式助藝人突破 1 萬粉絲，單片達 40–50 萬觀看。</li></ul></div><div class="box"><h3><span class="dot" style="background:#d4af37"></span>你的產品自然融入內容</h3><ul><li>生活化植入：<b>飲料、運動服飾、美妝、科技產品</b>——不是打斷，而是融入故事。</li><li>客製選手挑戰任務 + 微短劇<b>優先劇本產品植入</b>。</li><li>無中介加成——<b>95+ 經篩選模特與 KOL</b>直接調用，擔任代言、直播主、活動宣傳。</li></ul></div><div class="box"><h3><span class="dot" style="background:#3b82f6"></span>你的資金有設計保護</h3><ul><li>贊助<b>預售並鎖定成本</b>，才投入大型製作支出。</li><li>提供活動保險、<b>室內備用場地</b>、多平台直播應變方案。</li><li>輕資產人才模式（低基本薪＋0% 佣金）——預算流向<b>觸達效益，而非人事成本</b>。</li></ul></div></div>
+<div class="events"><div class="ev"><span class="evtag">2027 旗艦</span><h3>星光舞台 STAR STAGE 2027</h3><p>K-Pop Cover 舞蹈大賽暨音樂節——A組(10–17歲)、B組(18 歲或以上)，單人＋團隊、DJ Night、Random Play Dance。Z世代、家庭與創作者同場齊聚。</p><div class="meta">冠軍決賽 &middot; 2027年2月13日 &middot; 觀塘海濱 AQUABEAT</div></div><div class="ev"><span class="evtag">第二季</span><h3>星光之聲 STAR VOCAL</h3><p>發掘大灣區實力的青少年歌唱大賽——冠名／集數贊助、客製選手挑戰、原創音樂與配樂植入。</p><div class="meta">全年商場及海濱活動 &middot; Festival Walk BIGBANG 網絡</div></div></div>
+<footer><div class="foot-info"><b>星輝夢工場有限公司</b>（香港）&middot; <b>深圳新星意文化傳媒</b>（內地MCN）<br>stellardreamhk.com &middot; <b>合作洽詢：</b>stellardream852@gmail.com<br>Instagram @stellardreamproduction &middot; YouTube：續拍 Keeprolling</div><div class="btn">讓我們一起搭建你的旗艦舞台</div></footer>
+</div></body></html>
